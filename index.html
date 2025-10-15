@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кофейня "Аромат" - Уютное место в центре города</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: #3e2723;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6d4c41 0%, #4e342e 100%);
+            color: #fff;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        .nav {
+            background: #4e342e;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 1.1em;
+            transition: opacity 0.3s;
+        }
+
+        .nav a:hover {
+            opacity: 0.7;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .about {
+            background: #faf8f5;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #6d4c41;
+        }
+
+        .about-text p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            background: linear-gradient(135deg, #d7ccc8 0%, #bcaaa4 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+        }
+
+        .menu {
+            background: #fff;
+        }
+
+        .menu h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #6d4c41;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: #faf8f5;
+            padding: 30px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #6d4c41;
+        }
+
+        .menu-item p {
+            margin-bottom: 15px;
+            color: #5d4037;
+        }
+
+        .price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #d84315;
+        }
+
+        .booking {
+            background: linear-gradient(135deg, #6d4c41 0%, #4e342e 100%);
+            color: #fff;
+        }
+
+        .booking h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        .btn {
+            background: #d84315;
+            color: #fff;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #bf360c;
+        }
+
+        .contact {
+            background: #faf8f5;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #6d4c41;
+        }
+
+        .contact-info {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .contact-info strong {
+            color: #6d4c41;
+        }
+
+        .footer {
+            background: #3e2723;
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .header p {
+                font-size: 1em;
+            }
+
+            .nav a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>☕ Кофейня "Аромат"</h1>
+        <p>Уютное место для встреч и работы</p>
+    </header>
+
+    <nav class="nav">
+        <a href="#about">О нас</a>
+        <a href="#menu">Меню</a>
+        <a href="#booking">Бронирование</a>
+        <a href="#contact">Контакты</a>
+    </nav>
+
+    <section id="about" class="section about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Добро пожаловать!</h2>
+                <p>Мы создали место, где каждая чашка кофе — это маленькое произведение искусства. Наши бариста готовят напитки из отборных зёрен, обжаренных специально для нас.</p>
+                <p>У нас вы найдёте уютную атмосферу для работы, встреч с друзьями или романтических свиданий. Бесплатный Wi-Fi и розетки у каждого столика.</p>
+                <p><strong>Работаем ежедневно с 8:00 до 22:00</strong></p>
+            </div>
+            <div class="about-image">
+                ☕
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="section menu">
+        <h2>Наше меню</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <h3>Эспрессо</h3>
+                <p>Классический крепкий кофе из отборных зёрен арабики</p>
+                <div class="price">150 ₽</div>
+            </div>
+            <div class="menu-item">
+                <h3>Капучино</h3>
+                <p>Идеальное сочетание эспрессо и нежной молочной пенки</p>
+                <div class="price">220 ₽</div>
+            </div>
+            <div class="menu-item">
+                <h3>Латте</h3>
+                <p>Мягкий кофе с большим количеством молока и латте-арт</p>
+                <div class="price">240 ₽</div>
+            </div>
+            <div class="menu-item">
+                <h3>Раф кофе</h3>
+                <p>Сливочный напиток с ванильным сахаром — наш хит</p>
+                <div class="price">260 ₽</div>
+            </div>
+            <div class="menu-item">
+                <h3>Авторский чизкейк</h3>
+                <p>Нежный десерт от нашего кондитера</p>
+                <div class="price">320 ₽</div>
+            </div>
+            <div class="menu-item">
+                <h3>Круассан</h3>
+                <p>Свежая выпечка каждое утро</p>
+                <div class="price">180 ₽</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="section booking">
+        <h2>Забронировать столик</h2>
+        <form class="booking-form" onsubmit="return handleSubmit(event)">
+            <div class="form-group">
+                <label for="name">Ваше имя</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="date">Дата и время</label>
+                <input type="datetime-local" id="date" required>
+            </div>
+            <div class="form-group">
+                <label for="guests">Количество гостей</label>
+                <select id="guests" required>
+                    <option value="">Выберите</option>
+                    <option value="1">1 человек</option>
+                    <option value="2">2 человека</option>
+                    <option value="3">3 человека</option>
+                    <option value="4">4 человека</option>
+                    <option value="5+">5+ человек</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="comment">Комментарий</label>
+                <textarea id="comment" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn">Забронировать</button>
+        </form>
+    </section>
+
+    <section id="contact" class="section contact">
+        <h2>Контакты</h2>
+        <div class="contact-info">
+            <strong>Адрес:</strong> г. Москва, ул. Примерная, д. 15
+        </div>
+        <div class="contact-info">
+            <strong>Телефон:</strong> +7 (999) 123-45-67
+        </div>
+        <div class="contact-info">
+            <strong>Email:</strong> info@aromat-coffee.ru
+        </div>
+        <div class="contact-info">
+            <strong>Режим работы:</strong> Ежедневно с 8:00 до 22:00
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2024 Кофейня "Аромат". Все права защищены.</p>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Спасибо за бронирование! Мы свяжемся с вами в ближайшее время.');
+            event.target.reset();
+            return false;
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
